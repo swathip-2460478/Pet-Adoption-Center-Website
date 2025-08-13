@@ -1,0 +1,136 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fdfdfd;
+    color: #333;
+}
+
+header {
+    background: #ff6f61;
+    padding: 1em;
+    text-align: center;
+    color: white;
+}
+main h2 {
+    color: #ff6f61;
+    margin-bottom: 10px;  
+  text-align:center;
+
+}
+
+nav a {
+    color: white;
+    margin: 0 50px;
+    text-decoration: none;
+}
+
+nav a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+main div {
+ text-align: center;
+    padding: 20px;
+}
+
+.pet-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+     flex-direction: column;
+}
+
+.pet-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    width: 200px;
+    text-align: center;
+}
+
+.pet-card img {
+    max-width: 150%;
+    border-radius: 10px;
+}
+
+footer {
+    background: #ff6f61;
+    text-align: center;
+    padding: 2em;
+    color: white;
+    margin-top: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 300px;
+}
+
+form label {
+    margin-top: 10px;
+}
+
+form input, form select, form button {
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+
+.filters input[type="radio"] {
+  display: none;
+}
+
+
+.filters label {
+  padding: 10px 20px;
+  background: #333;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#filter-all:checked + label[for="filter-all"],
+#filter-dogs:checked + label[for="filter-dogs"],
+#filter-cats:checked + label[for="filter-cats"] {
+  background: #ff4757;
+  color: white;
+}
+
+
+.pet-grid {
+  display: grid;
+  grid-template-columns: repeat minmax(250px, 1fr);
+ gap: 2rem;
+}
+
+
+#filter-all:checked ~ .pet-grid .pet-card {
+  display: block;
+}
+
+#filter-dogs:checked ~ .pet-grid .pet-card {
+  display: none;
+}
+
+#filter-dogs:checked ~ .pet-grid .pet-card.dogs {
+  display: block;
+}
+
+#filter-cats:checked ~ .pet-grid .pet-card {
+  display: none;
+}
+
+#filter-cats:checked ~ .pet-grid .pet-card.cats {
+  display: block;
+}
